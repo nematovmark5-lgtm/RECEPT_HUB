@@ -1,0 +1,599 @@
+/* static/style.css — кулинарный стиль, адаптивность, скролл, сетка */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #fef7e9;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #3e2c23;
+}
+
+#app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+/* ----- Экран авторизации ----- */
+#auth-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: linear-gradient(145deg, #fff3e0 0%, #ffffff 100%);
+    padding: 20px;
+}
+
+#auth-screen h2 {
+    font-size: 2.8rem;
+    color: #c94f2b;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0 #ffd9b0;
+    letter-spacing: 1px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: #f0dac8;
+    padding: 6px;
+    border-radius: 50px;
+}
+
+.auth-tab {
+    padding: 12px 36px;
+    cursor: pointer;
+    border-radius: 40px;
+    font-weight: 600;
+    color: #4a372b;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+}
+
+.auth-tab.active {
+    background: #c45d2b;
+    color: white;
+    box-shadow: 0 4px 10px rgba(196, 93, 43, 0.3);
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-form input {
+    padding: 15px 18px;
+    font-size: 1rem;
+    border: 1px solid #e0cbb8;
+    border-radius: 30px;
+    outline: none;
+    transition: 0.2s;
+    background: white;
+}
+
+.auth-form input:focus {
+    border-color: #c45d2b;
+    box-shadow: 0 0 0 3px rgba(196, 93, 43, 0.2);
+}
+
+.auth-form button {
+    padding: 16px;
+    background: #c45d2b;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-form button:hover {
+    background: #a84820;
+}
+
+/* ----- Основной интерфейс (после логина) ----- */
+#main-app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #fef7e9;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px;
+    padding-bottom: 80px; /* место под нижнее меню */
+    scrollbar-width: thin;
+    scrollbar-color: #c45d2b #f0dac8;
+    max-width: 1200px; /* ограничиваем ширину на больших экранах */
+    margin: 0 auto; /* центрируем */
+    width: 100%;
+}
+
+.content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: #f0dac8;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: #c45d2b;
+    border-radius: 10px;
+}
+
+/* Нижнее меню */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: #ffffff;
+    border-top: 1px solid #e0cbb8;
+    padding: 12px 0;
+    z-index: 100;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+    margin: 0 10px;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-radius: 40px;
+    font-weight: 600;
+    color: #6b4f3a;
+    transition: all 0.2s;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.nav-item.active {
+    background: #c45d2b;
+    color: white;
+    box-shadow: 0 4px 8px rgba(196, 93, 43, 0.3);
+}
+
+/* Карточки рецептов — сетка */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 5px;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05), 0 2px 5px rgba(196, 93, 43, 0.1);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    border: 1px solid #ffe0c0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(196, 93, 43, 0.15);
+}
+
+.recipe-card.my-recipe {
+    border-left: 8px solid #4CAF50;
+}
+
+.recipe-card.other-recipe {
+    border-left: 8px solid #ccc;
+}
+
+.recipe-image {
+    width: 100%;
+    height: 200px; /* фиксированная высота на десктопе */
+    object-fit: cover;
+    border-radius: 18px;
+    background: #f5e1d0;
+    margin-bottom: 15px;
+}
+
+.recipe-info {
+    flex: 1;
+}
+
+.recipe-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #2e241f;
+}
+
+.recipe-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: #6b4f3a;
+    margin-bottom: 12px;
+    background: #fef0e0;
+    padding: 5px 12px;
+    border-radius: 40px;
+    width: fit-content;
+}
+
+.author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #c45d2b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    overflow: hidden;
+}
+
+.author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-likes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    color: #e63946;
+}
+
+.like-btn {
+    cursor: pointer;
+    font-size: 1.8rem;
+    transition: transform 0.1s;
+}
+
+.like-btn:active {
+    transform: scale(1.2);
+}
+
+/* Кнопка "Найти мои рецепты" */
+.floating-btn {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background: #c45d2b;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(196, 93, 43, 0.4);
+    cursor: pointer;
+    z-index: 99;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Модальные окна */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90%;
+    overflow-y: auto;
+    border-radius: 32px;
+    padding: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    position: relative;
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 32px;
+    cursor: pointer;
+    color: #a84820;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #c45d2b;
+}
+
+/* Превью изображения (квадратное) */
+.image-preview {
+    width: 150px;
+    height: 150px;
+    background: #f0dac8;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px dashed #c45d2b;
+    border-radius: 20px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Формы */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #4a372b;
+    font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e0cbb8;
+    border-radius: 20px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+    background: #fefaf5;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #c45d2b;
+    box-shadow: 0 0 0 3px rgba(196, 93, 43, 0.2);
+}
+
+.form-group textarea {
+    height: 180px;
+    resize: vertical;
+}
+
+.btn {
+    background: #c45d2b;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #a84820;
+}
+
+.btn-secondary {
+    background: #f0dac8;
+    color: #4a372b;
+}
+
+.btn-secondary:hover {
+    background: #e0cbb8;
+}
+
+/* Просмотр рецепта */
+#view-content {
+    text-align: center;
+}
+
+#view-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 24px;
+    margin-bottom: 20px;
+}
+
+#view-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #2e241f;
+}
+
+#view-content .recipe-author {
+    justify-content: center;
+    font-size: 1.2rem;
+    margin: 0 auto 25px;
+    background: #fef0e0;
+    padding: 8px 25px;
+}
+
+#view-content p {
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #3e2c23;
+    text-align: left;
+    background: #fefaf5;
+    padding: 25px;
+    border-radius: 24px;
+    margin: 20px 0;
+    white-space: pre-wrap;
+    border: 1px solid #ffe0c0;
+}
+
+/* Профиль */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #c45d2b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: bold;
+    overflow: hidden;
+    border: 5px solid #ffd9b0;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2e241f;
+}
+
+.profile-likes {
+    font-size: 1.5rem;
+    color: #e63946;
+    background: #fce4ec;
+    padding: 8px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.profile-actions .btn {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+/* Кружок добавления рецепта — занимает всю ширину сетки */
+.add-recipe-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0 30px;
+    cursor: pointer;
+    grid-column: 1 / -1; /* если внутри сетки, то на всю ширину */
+}
+
+.circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #c45d2b;
+    color: white;
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(196, 93, 43, 0.4);
+    transition: transform 0.2s;
+}
+
+.circle:hover {
+    transform: scale(1.1);
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 600px) {
+    .auth-tab {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+    .nav-item {
+        margin: 0 5px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+    .recipes-grid {
+        grid-template-columns: 1fr; /* одна колонка */
+    }
+    .recipe-image {
+        height: 180px; /* немного меньше на мобильных */
+    }
+    .floating-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        bottom: 80px;
+    }
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+    }
+    .profile-name {
+        font-size: 1.8rem;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+}

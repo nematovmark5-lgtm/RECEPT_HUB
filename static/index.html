@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>РецептХаб — Кулинарные рецепты для семьи</title>
+    <meta name="description" content="Делитесь рецептами с близкими. Локальная кулинарная сеть.">
+    <meta name="theme-color" content="#c45d2b">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="manifest" href="/static/manifest.json">
+</head>
+<body>
+    <div id="app">
+        <!-- Экран авторизации -->
+        <div id="auth-screen">
+            <h2>🍳 РецептХаб</h2>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Вход</div>
+                <div class="auth-tab" data-tab="register">Регистрация</div>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form" style="display: flex;">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form" style="display: none;">
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Пароль" required>
+                <input type="text" id="register-fullname" placeholder="ФИО" required>
+                <input type="file" id="register-pic" accept="image/*">
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+
+        <!-- Основное приложение (скрыто до входа) -->
+        <div id="main-app" style="display: none;">
+            <div class="content" id="content-area">
+                <!-- контент вкладок будет вставлен сюда -->
+            </div>
+            <div class="bottom-nav">
+                <div class="nav-item active" data-tab="hab">🍲 РецептХаб</div>
+                <div class="nav-item" data-tab="my">📖 Мои рецепты</div>
+                <div class="nav-item" data-tab="profile">👤 Профиль</div>
+            </div>
+            <!-- плавающая кнопка -->
+            <button id="find-my-recipes" class="floating-btn" style="display: none;">🔍 Мои рецепты</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно формы рецепта (создание/редактирование) -->
+    <div id="recipe-form-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeRecipeForm()">&times;</span>
+            <h2 id="form-title">Добавить рецепт</h2>
+            <form id="recipe-form" enctype="multipart/form-data">
+                <div class="image-preview" id="image-preview" onclick="triggerFileInput()">
+                    <span>+</span>
+                </div>
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <div class="form-group">
+                    <label>Название рецепта</label>
+                    <input type="text" id="recipe-title" placeholder="Например, Картофель фри" required>
+                </div>
+                <div class="form-group">
+                    <label>Рецепт</label>
+                    <textarea id="recipe-description" placeholder="Опишите рецепт..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Сохранить рецепт</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра рецепта -->
+    <div id="view-recipe-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeViewModal()">&times;</span>
+            <div id="view-content"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно редактирования профиля -->
+    <div id="edit-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeEditProfileModal()">&times;</span>
+            <h2>Редактировать профиль</h2>
+            <form id="edit-profile-form" enctype="multipart/form-data">
+                <div class="image-preview" id="edit-profile-preview" onclick="triggerProfileFileInput()">
+                    <span>+</span>
+                </div>
+                <input type="file" id="edit-profile-pic" accept="image/*" style="display: none;">
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" id="edit-profile-fullname" required>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/scripts.js"></script>
+    <script>
+        // PWA: обработчик установки
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+    </script>
+</body>
+</html>
